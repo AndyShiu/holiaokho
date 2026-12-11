@@ -31,7 +31,10 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags="$LDFLAGS" -o /out/holiao ./cmd/holiao
 
 FROM alpine:3.24
-RUN apk add --no-cache ca-certificates tzdata && adduser -D -u 10001 holiaokho \
+# Pull security fixes published since the base image was built: the weekly
+# scan otherwise goes red on packages (busybox, openssl) that Alpine has
+# already patched but the alpine:3.24 tag has not caught up with.
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates tzdata && adduser -D -u 10001 holiaokho \
  && mkdir -p /data && chown holiaokho:holiaokho /data
 COPY --from=build /out/holiaokho /out/holiao /usr/local/bin/
 USER holiaokho
