@@ -57,6 +57,11 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+          # go.mod says only "1.27", which the runner satisfies with whatever
+          # patch release it has cached. Scan against the newest one, which is
+          # what the Dockerfile pins, so a standard-library fix that has
+          # shipped is not reported as missing.
+          check-latest: true
 
       # The frontend is embedded with go:embed, so the package will not build
       # without it. web/dist is committed, but keep this honest if that
