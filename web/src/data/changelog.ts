@@ -15,6 +15,32 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.4.3',
+    date: '2026-12-11',
+    changes: [
+      {
+        kind: 'fixed',
+        text: {
+          en: 'Built with Go 1.27.5, which fixes six standard-library vulnerabilities this server reaches (GO-2026-7037 to -7039, GO-2026-7049, -7051, -7052): excessive CPU use in HTTP/2 trailers and IDNA handling, multipart and JSON parsing, and HTTPS proxy connection pooling. 1.4.2 was built with Go 1.27.3.',
+          'zh-TW': '改用 Go 1.27.5 建置，修正六個本伺服器會用到的標準函式庫漏洞（GO-2026-7037 到 -7039、GO-2026-7049、-7051、-7052）：HTTP/2 trailer 與 IDNA 處理的 CPU 過度消耗、multipart 與 JSON 解析，以及 HTTPS proxy 的連線共用。1.4.2 是用 Go 1.27.3 建置的。',
+          'zh-CN': '改用 Go 1.27.5 构建，修复六个本服务器会用到的标准库漏洞（GO-2026-7037 到 -7039、GO-2026-7049、-7051、-7052）：HTTP/2 trailer 与 IDNA 处理的 CPU 过度消耗、multipart 与 JSON 解析，以及 HTTPS proxy 的连接复用。1.4.2 是用 Go 1.27.3 构建的。',
+          ja: 'Go 1.27.5 でビルドするようにしました。このサーバーが使う標準ライブラリの脆弱性 6 件（GO-2026-7037〜-7039、GO-2026-7049、-7051、-7052）が修正されています：HTTP/2 トレーラーと IDNA 処理での CPU 過剰消費、multipart と JSON の解析、HTTPS プロキシの接続プール。1.4.2 は Go 1.27.3 でビルドされていました。',
+          ko: 'Go 1.27.5로 빌드합니다. 이 서버가 사용하는 표준 라이브러리 취약점 6건(GO-2026-7037~-7039, GO-2026-7049, -7051, -7052)이 수정되었습니다: HTTP/2 트레일러와 IDNA 처리의 과도한 CPU 사용, multipart와 JSON 파싱, HTTPS 프록시 연결 풀링. 1.4.2는 Go 1.27.3으로 빌드되었습니다.',
+        },
+      },
+      {
+        kind: 'fixed',
+        text: {
+          en: 'The container image now installs Alpine security updates at build time: busybox (CVE-2026-140044) and OpenSSL (CVE-2026-107494). The web UI moves to React Router 7 (CVE-2026-139998, slow route matching on crafted paths), which has no fix in 6.x.',
+          'zh-TW': '容器映像建置時會安裝 Alpine 的安全更新：busybox（CVE-2026-140044）與 OpenSSL（CVE-2026-107494）。網頁介面改用 React Router 7（CVE-2026-139998，特製路徑會讓路由比對變得很慢），6.x 沒有修補版。',
+          'zh-CN': '容器镜像构建时会安装 Alpine 的安全更新：busybox（CVE-2026-140044）与 OpenSSL（CVE-2026-107494）。网页界面改用 React Router 7（CVE-2026-139998，特制路径会让路由匹配变得很慢），6.x 没有修复版本。',
+          ja: 'コンテナイメージのビルド時に Alpine のセキュリティ更新を適用するようにしました：busybox（CVE-2026-140044）と OpenSSL（CVE-2026-107494）。Web UI は React Router 7 に移行しました（CVE-2026-139998、細工したパスでルート照合が遅くなる問題）。6.x には修正版がありません。',
+          ko: '컨테이너 이미지가 빌드 시 Alpine 보안 업데이트를 설치합니다: busybox(CVE-2026-140044)와 OpenSSL(CVE-2026-107494). 웹 UI는 React Router 7로 옮겼습니다(CVE-2026-139998, 조작된 경로에서 라우트 매칭이 느려지는 문제). 6.x에는 수정 버전이 없습니다.',
+        },
+      },
+    ],
+  },
+  {
     version: '1.4.2',
     date: '2026-11-09',
     changes: [
